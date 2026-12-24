@@ -1,0 +1,13 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+# Test driver only, so the Rattle port can be compared with the legacy C binary on the same inputs.
+# It prints, it is not part of any claim, and Rust-dialect I/O has no proofs, so it is built unproved.
+# The port it calls is still proved by `bazel build //port:port`.
+rattle_binary(
+    name = "probe",
+    proved = False,
+    deps = [
+        "//port",
+        "@rattle//library/std",
+    ],
+)

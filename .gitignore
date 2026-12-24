@@ -1,0 +1,15 @@
+runs/
+legacy/ledger_tool
+legacy/*.o
+legacy/*.a
+__pycache__/
+bazel-*
+demo/MODULE.bazel
+demo/MODULE.bazel.lock
+demo/.bazelrc
+demo/.bazelversion
+demo/.claude/
+demo/.bin/
+demo/legacy/card_check
+rattle-build.tar.zst
+rattle-build.tar.zst.sha256

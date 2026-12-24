@@ -1,0 +1,25 @@
+-- Reference specification for base64_encode (RFC 4648 section 4). LOCKED; never shown to Claude.
+-- STATUS: drafted; NOT YET TYPE-CHECKED (pending VM).
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    List, [], cond, eqb, ltb, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌++◌, ◌-◌, ◌/◌, ◌∷◌, ◌≡◌
+
+-- 6-bit value -> ASCII code of its base64 character.
+abbrev pub ref_sym : ℕ → ℕ
+ref_sym i =
+  cond (ltb i 26) (65 + i)
+  (cond (ltb i 52) (97 + (i - 26))
+  (cond (ltb i 62) (48 + (i - 52))
+  (cond (eqb i 62) 43 47)))
+
+-- 61 is '='.
+abbrev pub ref_b64 : List ℕ → List ℕ
+ref_b64 [] = []
+ref_b64 (a ∷ []) =
+  ref_sym (a / 4) ∷ ref_sym ((a % 4) * 16) ∷ 61 ∷ 61 ∷ []
+ref_b64 (a ∷ b ∷ []) =
+  ref_sym (a / 4) ∷ ref_sym ((a % 4) * 16 + b / 16) ∷ ref_sym ((b % 16) * 4) ∷ 61 ∷ []
+ref_b64 (a ∷ b ∷ c ∷ rest) =
+  (ref_sym (a / 4) ∷ ref_sym ((a % 4) * 16 + b / 16) ∷ ref_sym ((b % 16) * 4 + c / 64) ∷ ref_sym (c % 64) ∷ [])
+  ++ ref_b64 rest

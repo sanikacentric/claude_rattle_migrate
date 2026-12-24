@@ -1,0 +1,8 @@
+// Reference check for base64_encode. LOCKED; added after the trial. STATUS: drafted; NOT YET COMPILED (pending VM).
+// Proves iff Claude's contract for `base64_encode` implies the reference (see parse_i32/reference/check.rt).
+
+pub fn reference_check(input: &[u8]) -> Vec<u8>
+    ensures { result ≡ specs.ref_b64 input.now }
+{
+    crate::base64_encode(input)
+}

@@ -1,0 +1,84 @@
+// Stage-1 shell: Rattle owns `main`; all three legacy routines are still C, imported as axioms.
+// STATUS: DRAFT, NOT YET BUILT (pending VM). Written by us, not by Claude; it is scaffolding.
+//
+// Each import's contract is the locked reference contract, so the build's `.axioms` file lists exactly the
+// trust being assumed. Stages 2-4 delete one import and call the verified port instead.
+#![targets("x86_64-linux")]
+
+use std::env;
+use std::io;
+
+unsafe extern "C" {
+    // C: bool utf8_valid(const uint8_t *s, size_t n). A slice parameter is C's (address, length).
+    #[link_name = "utf8_valid"]
+    safe fn c_utf8_valid(s: &[u8]) -> bool
+        ensures { result ≡ specs.ref_utf8 s.now };
+
+    // C: bool parse_i32(const uint8_t *s, size_t n, int32_t *out)
+    #[link_name = "parse_i32"]
+    safe fn c_parse_i32(s: &[u8], out: &mut i32) -> bool
+        ensures { (result ≡ true → Some out.new ≡ specs.ref_parse s.now)
+                × (result ≡ false → (out.new ≡ out.old) × (None ≡ specs.ref_parse s.now)) };
+
+    // C: size_t base64_encode(const uint8_t *in, size_t n, uint8_t *out, size_t cap)
+    // The shell always passes cap >= 4 * ceil(n / 3); VALIDATE-ON-VM: state that as `requires`.
+    #[link_name = "base64_encode"]
+    safe fn c_base64_encode(input: &[u8], out: &mut [u8]) -> usize;
+}
+
+const OUTPUT: u32 = 1;
+
+fn write_all(text: &[u8]) -> u8 {
+    let mut bytes = text;
+    while bytes.len() > 0 {
+        match io::write(OUTPUT, bytes) {
+            Ok(written) => bytes = bytes.split_at(written).1,
+            Err(_) => return 1,
+        }
+    }
+    0
+}
+
+fn nibble(c: u8) -> Option<u8> {
+    if c >= b'0' && c <= b'9' { Some(c - b'0') }
+    else if c >= b'a' && c <= b'f' { Some(c - b'a' + 10) }
+    else { None }
+}
+
+fn decode_hex(hex: &[u8]) -> Option<Vec<u8>> {
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i + 1 < hex.len() {
+        out.push(nibble(hex[i])? * 16 + nibble(hex[i + 1])?);
+        i += 2;
+    }
+    Some(out)
+}
+
+#[unconfined]
+fn main() -> u8 {
+    let mut args = env::args();
+    let _path = args.next_bytes();
+    let (Some(cmd), Some(hex)) = (args.next_bytes(), args.next_bytes()) else { return 2 };
+    let Some(data) = decode_hex(hex) else { return 2 };
+    let mut line = Vec::new();
+    if cmd == b"utf8" {
+        line.extend_from_slice(if c_utf8_valid(&data) { b"VALID" } else { b"INVALID" });
+    } else if cmd == b"parse" {
+        let mut v: i32 = 0;
+        if c_parse_i32(&data, &mut v) {
+            line.extend_from_slice(b"OK ");
+            line.extend_from_slice(v.to_string().as_bytes()); // VALIDATE-ON-VM: integer formatting API
+        } else {
+            line.extend_from_slice(b"ERR");
+        }
+    } else if cmd == b"b64" {
+        let mut buf = vec![0u8; (data.len() / 3 + 1) * 4];
+        let n = c_base64_encode(&data, &mut buf);
+        line.extend_from_slice(&buf[..n]);
+    } else {
+        return 2;
+    }
+    line.push(b'\n');
+    write_all(&line)
+}

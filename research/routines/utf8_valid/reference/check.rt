@@ -1,0 +1,8 @@
+// Reference check for utf8_valid. LOCKED; added after the trial. STATUS: drafted; NOT YET COMPILED (pending VM).
+// Proves iff Claude's contract for `utf8_valid` implies the reference (see parse_i32/reference/check.rt).
+
+pub fn reference_check(s: &[u8]) -> bool
+    ensures { result ≡ specs.ref_utf8 s.now }
+{
+    crate::utf8_valid(s)
+}

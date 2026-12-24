@@ -1,0 +1,26 @@
+// `probe <hex>` prints VALID or INVALID for the bytes, using Claude's Rattle port. Same interface as
+// demo/legacy/card_check. Rust dialect, unproved: a test driver, not part of the verified code.
+#![dialect(Rust)]
+
+use std::env;
+
+fn nibble(c: u8) -> u8 {
+    match c {
+        b'0'..=b'9' => c - b'0',
+        b'a'..=b'f' => c - b'a' + 10,
+        b'A'..=b'F' => c - b'A' + 10,
+        _ => panic!("bad hex"),
+    }
+}
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let hex = args[1].as_bytes();
+    let mut pan = Vec::new();
+    let mut i = 0;
+    while i + 1 < hex.len() {
+        pan.push(nibble(hex[i]) * 16 + nibble(hex[i + 1]));
+        i += 2;
+    }
+    println!("{}", if port::luhn_valid(&pan) { "VALID" } else { "INVALID" });
+}

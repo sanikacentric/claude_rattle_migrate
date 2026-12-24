@@ -1,0 +1,8 @@
+# Trial workspace module. vm/setup.sh replaces @RATTLE_PATH@ with the absolute path of the rattle/ folder.
+# Pattern from rattle/tests/outside/MODULE.bazel.
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "@RATTLE_PATH@",
+)

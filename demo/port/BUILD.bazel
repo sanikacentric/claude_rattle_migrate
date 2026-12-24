@@ -1,0 +1,8 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+# Claude's Rattle port of demo/legacy/luhn.c. Claude writes src/, specs/ and proofs/; this file is fixed.
+# `bazel build //port:port` runs Rattle's formal verification of every contract in the crate.
+rattle_library(
+    name = "port",
+    deps = ["@rattle//library/std"],
+)

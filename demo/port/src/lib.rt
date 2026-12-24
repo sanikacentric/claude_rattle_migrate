@@ -1,0 +1,4 @@
+#![targets("x86_64-linux")]
+
+// Claude writes the Rattle port of demo/legacy/luhn.c here (scripts/01_migrate.sh).
+// Nothing in this crate is written by hand.

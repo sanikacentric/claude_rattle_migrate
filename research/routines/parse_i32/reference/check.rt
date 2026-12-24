@@ -1,0 +1,13 @@
+// Reference check for parse_i32. LOCKED; added to Claude's crate only after the trial ends.
+// STATUS: drafted; NOT YET COMPILED (pending VM). The `specs.` path to the reference may need adjusting
+// once we see how a second file in specs/ is named.
+//
+// A caller sees only the callee's contract. This function therefore proves if and only if Claude's
+// contract for `parse_i32` implies the reference, and the reference's (empty) precondition implies
+// Claude's `requires`.
+
+pub fn reference_check(s: &[u8]) -> Option<i32>
+    ensures { result ≡ specs.ref_parse s.now }
+{
+    crate::parse_i32(s)
+}

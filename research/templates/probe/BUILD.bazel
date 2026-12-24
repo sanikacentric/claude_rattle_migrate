@@ -1,0 +1,13 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+# Test driver only: runs Claude's port on one input and prints ledger_tool's output format.
+# It is not part of any claim, so it is built without proofs (Rust-dialect std I/O has no proofs).
+# STATUS: drafted; NOT YET BUILT (pending VM).
+rattle_binary(
+    name = "probe",
+    proved = False,
+    deps = [
+        "//port",
+        "@rattle//library/std",
+    ],
+)

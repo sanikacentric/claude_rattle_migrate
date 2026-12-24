@@ -1,0 +1,37 @@
+-- Reference specification for parse_i32. LOCKED: hashed before any trial; never shown to Claude.
+-- STATUS: drafted from spec.md and RFC-style rules; NOT YET TYPE-CHECKED (pending VM).
+-- Imports follow skills/rattle/SKILL.md ("paste this whole block into each file").
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, List, None, Option, Some, [], cond, eqb, false, leb, true, ℕ, ℤ,
+    pos, ◌&&◌, ◌*◌, ◌+◌, ◌-◌, ◌-ℤ◌, ◌∷◌, ◌≡◌
+
+abbrev pub ref_is_digit : ℕ → Bool
+ref_is_digit c = leb 48 c && leb c 57
+
+-- Value of a digit string, or None if a non-digit appears. Overflow is checked by the callers below.
+abbrev pub ref_digits : ℕ → List ℕ → Option ℕ
+ref_digits acc [] = Some acc
+ref_digits acc (c ∷ rest) = cond (ref_is_digit c) (ref_digits (acc * 10 + (c - 48)) rest) None
+
+-- One or more digits.
+abbrev pub ref_unsigned : List ℕ → Option ℕ
+ref_unsigned [] = None
+ref_unsigned (c ∷ rest) = ref_digits 0 (c ∷ rest)
+
+abbrev pub ref_as_positive : Option ℕ → Option ℤ
+ref_as_positive None = None
+ref_as_positive (Some n) = cond (leb n 2147483647) (Some (pos n)) None
+
+abbrev pub ref_as_negative : Option ℕ → Option ℤ
+ref_as_negative None = None
+ref_as_negative (Some n) = cond (leb n 2147483648) (Some (pos 0 -ℤ pos n)) None
+
+-- 45 is '-', 43 is '+'.
+abbrev pub ref_parse : List ℕ → Option ℤ
+ref_parse [] = None
+ref_parse (c ∷ rest) =
+  cond (eqb c 45) (ref_as_negative (ref_unsigned rest))
+    (cond (eqb c 43) (ref_as_positive (ref_unsigned rest))
+      (ref_as_positive (ref_unsigned (c ∷ rest))))

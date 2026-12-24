@@ -1,0 +1,7 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+# The ported routine. Claude may edit src/, specs/ and proofs/, but not this file.
+rattle_library(
+    name = "port",
+    deps = ["@rattle//library/std"],
+)

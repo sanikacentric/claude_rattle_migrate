@@ -1,0 +1,21 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+# STATUS: DRAFT, NOT YET BUILT (pending VM).
+cc_library(
+    name = "legacy_routines",
+    srcs = ["//legacy:parse_i32.c", "//legacy:utf8_valid.c", "//legacy:base64_encode.c"],
+    hdrs = ["//legacy:routines.h"],
+)
+
+# Stage 1: three C axioms. The build writes ledger_tool.axioms, which lists them.
+rattle_binary(
+    name = "ledger_tool",
+    axioms = [
+        "ledger_tool::c_utf8_valid",
+        "ledger_tool::c_parse_i32",
+        "ledger_tool::c_base64_encode",
+    ],
+    cc_deps = [":legacy_routines"],
+    deps = ["@rattle//library/std"],
+)

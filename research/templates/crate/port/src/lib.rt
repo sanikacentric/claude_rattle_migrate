@@ -1,0 +1,3 @@
+#![targets("x86_64-linux")]
+
+// Port the legacy routine here, with the signature given in TASK.md.

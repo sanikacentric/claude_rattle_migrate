@@ -1,0 +1,8 @@
+# The demo is its own Bazel module that uses Rattle's rules, exactly like Rattle's official
+# tests/outside example. scripts/configure.sh writes MODULE.bazel from this file, filling in the path.
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "@RATTLE_DIR@",
+)

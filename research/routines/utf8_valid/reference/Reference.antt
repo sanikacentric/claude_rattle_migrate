@@ -1,0 +1,28 @@
+-- Reference specification for utf8_valid (RFC 3629 section 4). LOCKED; never shown to Claude.
+-- STATUS: drafted; NOT YET TYPE-CHECKED (pending VM).
+--
+-- ref_utf8_go need lo hi s: `need` continuation bytes are still expected, and the next one must lie in
+-- [lo, hi]. Structural recursion on the byte list, so termination is immediate.
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, List, [], cond, eqb, false, leb, true, ℕ, ◌&&◌, ◌∷◌, ◌≡◌
+
+abbrev pub ref_utf8_go : ℕ → ℕ → ℕ → List ℕ → Bool
+ref_utf8_go zero _ _ [] = true
+ref_utf8_go (suc _) _ _ [] = false
+ref_utf8_go (suc k) lo hi (b ∷ rest) = cond (leb lo b && leb b hi) (ref_utf8_go k 128 191 rest) false
+ref_utf8_go zero _ _ (b ∷ rest) =
+  cond (leb b 127) (ref_utf8_go 0 128 191 rest)
+  (cond (leb 194 b && leb b 223) (ref_utf8_go 1 128 191 rest)
+  (cond (eqb b 224) (ref_utf8_go 2 160 191 rest)
+  (cond (leb 225 b && leb b 236) (ref_utf8_go 2 128 191 rest)
+  (cond (eqb b 237) (ref_utf8_go 2 128 159 rest)
+  (cond (leb 238 b && leb b 239) (ref_utf8_go 2 128 191 rest)
+  (cond (eqb b 240) (ref_utf8_go 3 144 191 rest)
+  (cond (leb 241 b && leb b 243) (ref_utf8_go 3 128 191 rest)
+  (cond (eqb b 244) (ref_utf8_go 3 128 143 rest)
+  false))))))))
+
+abbrev pub ref_utf8 : List ℕ → Bool
+ref_utf8 s = ref_utf8_go 0 128 191 s

@@ -1,0 +1,5 @@
+# Modeled on rattle/tests/outside/.bazelrc. scripts/configure.sh writes .bazelrc from this file.
+try-import @RATTLE_DIR@/user.bazelrc
+build --keep_going
+# Our own cache, so the standard library is proved once and reused (never share it with anyone else).
+build --disk_cache=@DISK_CACHE@
