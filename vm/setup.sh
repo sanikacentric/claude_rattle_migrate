@@ -61,12 +61,17 @@ bootstrap() {
     (cd "$RATTLE_ROOT/antt" && rustup show active-toolchain >/dev/null 2>&1 || rustup install)   # pinned nightly
     (cd "$RATTLE_ROOT/antt" && rustup target add x86_64-unknown-linux-musl)
     cd "$RATTLE_ROOT/rattle"
-    echo "Bootstrapping. Stage 1 can be silent for an hour or more; a heartbeat prints every 5 minutes."
-    ( while sleep 300; do printf '[heartbeat %s] load %s, mem used %s\n' "$(date +%T)" \
-        "$(cut -d' ' -f1 /proc/loadavg)" "$(free -g | awk '/Mem/ {print $3 "G"}')"; done ) &
+    # Stage 1 runs one job per 4.3 GB available (Rattle's steps.sh), unless JOBS is set.
+    echo "Bootstrapping (resumable; re-run to continue). JOBS=${JOBS:-auto}. Heartbeat every 5 minutes."
+    ( peak=0 n=0; while sleep 30; do
+        used=$(awk '/MemTotal/ {t = $2} /MemAvailable/ {a = $2} END {print int((t - a) / 1024)}' /proc/meminfo)
+        (( used > peak )) && peak=$used
+        (( ++n % 10 )) || printf '[heartbeat %s] load %s, mem used %s MiB (peak %s MiB), disk free %s\n' "$(date +%T)" \
+            "$(cut -d' ' -f1 /proc/loadavg)" "$used" "$peak" "$(df -h --output=avail "$BIG" | tail -1 | tr -d ' ')"
+      done ) &
     local hb=$!
     trap 'kill $hb 2>/dev/null' EXIT
-    /usr/bin/time -v ./bootstrap.sh 2>&1 | tee "$LOGS/bootstrap.log"
+    /usr/bin/time -v bash "$REPO_DIR/vm/bootstrap_resumable.sh" 2>&1 | tee -a "$LOGS/bootstrap.log"
     kill $hb 2>/dev/null || true
     grep -q "Stages 4 and 5 are equal" "$LOGS/bootstrap.log" && echo "OK: self-check passed"
     ls -la build/rattle && sha256sum build/rattle | tee "$LOGS/rattle.sha256"
