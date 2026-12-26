@@ -70,7 +70,7 @@ bootstrap() {
             "$(cut -d' ' -f1 /proc/loadavg)" "$used" "$peak" "$(df -h --output=avail "$BIG" | tail -1 | tr -d ' ')"
       done ) &
     local hb=$!
-    trap 'kill $hb 2>/dev/null' EXIT
+    trap 'kill ${hb:-} 2>/dev/null' EXIT
     /usr/bin/time -v bash "$REPO_DIR/vm/bootstrap_resumable.sh" 2>&1 | tee -a "$LOGS/bootstrap.log"
     kill $hb 2>/dev/null || true
     grep -q "Stages 4 and 5 are equal" "$LOGS/bootstrap.log" && echo "OK: self-check passed"

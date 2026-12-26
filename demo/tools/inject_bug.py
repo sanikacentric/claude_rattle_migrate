@@ -57,6 +57,7 @@ def main():
         open(os.path.join(tmp_demo, LIB_REL), "w").write(mutated)
         fails = bazel(tmp_demo, "build", "//port:port").returncode != 0
         matters = fails and changes_behavior(tmp_demo, legacy)
+        bazel(tmp_demo, "clean", "--expunge")  # each copy has its own Bazel server and output base; free both
         shutil.rmtree(tmp, ignore_errors=True)
         print(f"  [{k}] {m[0]:<22} verification {'FAILS' if fails else 'passes'}"
               + (f", behavior {'CHANGES' if matters else 'same'}" if fails else ""))
