@@ -1,0 +1,18 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //tests/first_programs/bank:bank (1 packages loaded, 0 targets configured)
+Analyzing: target //tests/first_programs/bank:bank (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //tests/first_programs/bank:bank (1 packages loaded, 3 targets configured).
+[54 / 59] Checking the theorem of //tests/first_programs/bank:bank.tests; 1s linux-sandbox ... (2 actions running)
+[55 / 59] Checking the theorem of //tests/first_programs/bank:bank; 4s linux-sandbox
+[56 / 59] [Prepa] Checking the verdict of //tests/first_programs/bank:bank
+[56 / 59] Checking the verdict of //tests/first_programs/bank:bank; 1s linux-sandbox
+[57 / 59] [Prepa] RattlePublish tests/first_programs/bank/bank
+INFO: Found 1 target...
+Target //tests/first_programs/bank:bank up-to-date:
+  bazel-bin/tests/first_programs/bank/bank
+INFO: Elapsed time: 14.095s, Critical Path: 12.17s
+INFO: 10 processes: 5 internal, 5 linux-sandbox.
+INFO: Build completed successfully, 10 total actions

@@ -1,0 +1,113 @@
+Extracting Bazel installation...
+Starting local Bazel server (9.3.1) and connecting to it...
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Loading: 1 packages loaded
+    currently loading: tests/programs/cat
+Analyzing: target //tests/programs/cat:cat (3 packages loaded)
+Analyzing: target //tests/programs/cat:cat (6 packages loaded, 6 targets configured)
+Analyzing: target //tests/programs/cat:cat (6 packages loaded, 6 targets configured)
+
+Analyzing: target //tests/programs/cat:cat (54 packages loaded, 4502 targets configured)
+
+Analyzing: target //tests/programs/cat:cat (68 packages loaded, 4504 targets configured)
+
+Analyzing: target //tests/programs/cat:cat (110 packages loaded, 4504 targets configured)
+
+Analyzing: target //tests/programs/cat:cat (111 packages loaded, 4504 targets configured)
+
+Analyzing: target //tests/programs/cat:cat (143 packages loaded, 6163 targets configured)
+
+Analyzing: target //tests/programs/cat:cat (160 packages loaded, 7714 targets configured)
+
+Analyzing: target //tests/programs/cat:cat (160 packages loaded, 7714 targets configured)
+
+Analyzing: target //tests/programs/cat:cat (160 packages loaded, 7714 targets configured)
+
+Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7877 targets configured)
+
+Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7877 targets configured)
+
+Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7877 targets configured)
+
+Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7877 targets configured)
+
+Analyzing: target //tests/programs/cat:cat (170 packages loaded, 7877 targets configured)
+
+INFO: Analyzed target //tests/programs/cat:cat (174 packages loaded, 8153 targets configured).
+[1 / 1] no actions running
+[4 / 44] checking cached actions
+[4 / 59] [Prepa] Executing genrule //:bootstrapped
+[7 / 59] Running the bodies step of //library/core:core; 1s linux-sandbox ... (3 actions, 2 running)
+[11 / 59] Checking the logic of //bazel:checked_logic; 0s linux-sandbox ... (4 actions, 1 running)
+[11 / 59] Checking the logic of //bazel:checked_logic; 10s linux-sandbox ... (4 actions, 1 running)
+[11 / 59] Checking the logic of //bazel:checked_logic; 30s linux-sandbox ... (4 actions, 2 running)
+[22 / 59] Checking the logic of //bazel:checked_linux_logic; 1s linux-sandbox ... (4 actions, 3 running)
+[23 / 59] Checking the logic of //bazel:checked_linux_logic; 3s linux-sandbox ... (4 actions, 3 running)
+[24 / 59] Checking the logic of //bazel:checked_linux_logic; 4s linux-sandbox ... (4 actions, 2 running)
+[25 / 59] Checking the logic of //bazel:checked_linux_logic; 6s linux-sandbox ... (3 actions, 2 running)
+[26 / 59] Checking the contracts of //library/core:core; 11s linux-sandbox ... (2 actions, 1 running)
+[26 / 59] Checking the contracts of //library/core:core; 22s linux-sandbox ... (2 actions, 1 running)
+[26 / 59] Checking the contracts of //library/core:core; 52s linux-sandbox ... (2 actions, 1 running)
+[26 / 59] Checking the contracts of //library/core:core; 58s linux-sandbox ... (2 actions running)
+[27 / 59] Checking the theorem of //library/core:core.tests; 1s linux-sandbox ... (4 actions, 3 running)
+[30 / 59] Checking the contracts of //library/global:global; 1s linux-sandbox ... (3 actions, 2 running)
+[32 / 59] Checking the contracts of //library/os:os; 3s linux-sandbox ... (4 actions, 3 running)
+[35 / 59] Checking the contracts of //library/alloc:alloc; 3s linux-sandbox ... (4 actions, 2 running)
+[35 / 59] Checking the contracts of //library/alloc:alloc; 4s linux-sandbox ... (4 actions, 3 running)
+[36 / 59] Checking the contracts of //library/alloc:alloc; 6s linux-sandbox ... (4 actions, 2 running)
+[36 / 59] Checking the contracts of //library/alloc:alloc; 7s linux-sandbox ... (4 actions, 3 running)
+[37 / 59] Checking the contracts of //library/alloc:alloc; 17s linux-sandbox ... (4 actions, 2 running)
+[38 / 59] Checking the contracts of //library/alloc:alloc; 18s linux-sandbox ... (4 actions, 3 running)
+[40 / 59] Checking the contracts of //library/alloc:alloc; 19s linux-sandbox ... (4 actions, 3 running)
+[42 / 59] Checking the typing of //library/access:access; 1s linux-sandbox ... (4 actions, 3 running)
+[43 / 59] Checking the contracts of //library/heap:heap; 2s linux-sandbox ... (3 actions, 2 running)
+[44 / 59] Checking the theorem of //library/alloc:alloc; 3s linux-sandbox ... (4 actions, 1 running)
+[44 / 59] Checking the theorem of //library/alloc:alloc; 5s linux-sandbox ... (4 actions, 2 running)
+[44 / 59] Checking the theorem of //library/alloc:alloc; 14s linux-sandbox ... (4 actions, 2 running)
+[45 / 59] Checking the contracts of //library/std:std; 25s linux-sandbox ... (4 actions, 1 running)
+[45 / 59] Checking the contracts of //library/std:std; 26s linux-sandbox ... (4 actions, 2 running)
+[46 / 59] Checking the contracts of //library/std:std; 27s linux-sandbox ... (4 actions, 1 running)
+[46 / 59] Checking the contracts of //library/std:std; 29s linux-sandbox ... (4 actions, 2 running)
+[46 / 59] Checking the contracts of //library/std:std; 39s linux-sandbox ... (4 actions, 2 running)
+[47 / 59] Checking the contracts of //library/std:std; 62s linux-sandbox ... (4 actions, 1 running)
+[47 / 59] Checking the contracts of //library/std:std; 63s linux-sandbox ... (4 actions, 2 running)
+[48 / 59] Checking the contracts of //library/std:std; 65s linux-sandbox ... (3 actions, 1 running)
+[48 / 59] Checking the contracts of //library/std:std; 71s linux-sandbox ... (3 actions, 2 running)
+[49 / 59] Checking the theorem of //library/core:core; 1s linux-sandbox ... (4 actions, 1 running)
+[49 / 59] Checking the theorem of //library/core:core; 12s linux-sandbox ... (4 actions, 1 running)
+[49 / 59] Checking the theorem of //library/core:core; 42s linux-sandbox ... (4 actions, 1 running)
+[49 / 59] Checking the theorem of //library/core:core; 102s linux-sandbox ... (4 actions, 1 running)
+[49 / 59] Checking the theorem of //library/core:core; 162s linux-sandbox ... (4 actions, 1 running)
+[49 / 59] Checking the theorem of //library/core:core; 222s linux-sandbox ... (4 actions, 1 running)
+[49 / 59] Checking the theorem of //library/core:core; 282s linux-sandbox ... (4 actions, 1 running)
+[49 / 59] Checking the theorem of //library/core:core; 290s linux-sandbox ... (4 actions, 2 running)
+[50 / 59] Checking the theorem of //library/std:std.tests; 30s linux-sandbox ... (3 actions, 1 running)
+[50 / 59] Checking the theorem of //library/std:std.tests; 31s linux-sandbox ... (4 actions, 1 running)
+[50 / 59] Checking the theorem of //library/std:std.tests; 33s linux-sandbox ... (4 actions, 3 running)
+[52 / 59] Checking the theorem of //tests/programs/cat:cat; 1s linux-sandbox ... (3 actions, 2 running)
+[53 / 59] Checking the typing of //library/core:core; 7s linux-sandbox ... (2 actions, 1 running)
+[53 / 59] Checking the typing of //library/core:core; 16s linux-sandbox ... (2 actions running)
+[54 / 59] Checking the theorem of //library/std:std; 1s linux-sandbox
+[54 / 59] Checking the theorem of //library/std:std; 11s linux-sandbox
+[54 / 59] Checking the theorem of //library/std:std; 41s linux-sandbox
+[54 / 59] Checking the theorem of //library/std:std; 101s linux-sandbox
+[54 / 59] Checking the theorem of //library/std:std; 161s linux-sandbox
+[54 / 59] Checking the theorem of //library/std:std; 221s linux-sandbox
+[55 / 59] [Prepa] Checking the verdict of //tests/programs/cat:cat
+[55 / 59] Checking the typing of //library/std:std; 1s linux-sandbox ... (2 actions running)
+[55 / 59] Checking the typing of //library/std:std; 11s linux-sandbox ... (2 actions running)
+[56 / 59] Checking the typing of //library/std:std; 23s linux-sandbox ... (2 actions, 1 running)
+[58 / 59] Checking the typing of //library/std:std; 24s linux-sandbox
+[58 / 59] Checking the typing of //library/std:std; 34s linux-sandbox
+INFO: Found 1 target...
+Target //tests/programs/cat:cat up-to-date:
+  bazel-bin/tests/programs/cat/cat
+INFO: Elapsed time: 871.478s, Critical Path: 538.30s
+INFO: 59 processes: 5 internal, 54 linux-sandbox.
+INFO: Build completed successfully, 59 total actions
+INFO: Running command line: bazel-bin/tests/programs/cat/cat

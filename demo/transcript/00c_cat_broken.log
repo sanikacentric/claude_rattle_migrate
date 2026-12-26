@@ -1,0 +1,28 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //tests/programs/cat:cat (1 packages loaded, 0 targets configured)
+Analyzing: target //tests/programs/cat:cat (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //tests/programs/cat:cat (1 packages loaded, 8 targets configured).
+[6 / 10] Checking the theorem of //tests/programs/cat:cat; 1s linux-sandbox
+ERROR: /workspaces/rattle/rattle/tests/programs/cat/BUILD.bazel:6:13: Checking the theorem of //tests/programs/cat:cat failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //tests/programs/cat:cat) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name cat --output bazel-out/k8-fastbuild/bin/tests/programs/cat/cat.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 114 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list the missing equation with its arguments, or rewrite by `rw` or `simp`
+  --> tests/programs/cat/proofs/Lib.antt:34:77
+   |
+34 |         let same : drop count waiting ≡ known.split_at-bytes.result.1.now = cc in
+   |                                                                             ^^
+      `cc`: the equations do not join `drop count known.loop-bytes.bytes.now` to `known.split_at-bytes.result.1.now`, by congruence, computation and the laws of constructors; 26 equation(s) were taken: `is`, `it.1`, `known.target-width`, `it.0.0`, `it.0.1`, `known.in_ok-written.is`, `known.target.are_powers.2`, `known.target.are_powers.3`, `known.len.ensures.value`, `known.len-2.ensures.value`,
+        `known.split_at-bytes.ensures.front`, `known.split_at-bytes.ensures.rest`, `this_target.target.are_powers.2`, `this_target.target.are_powers.3`, `known.requires.io.0.1`, `known.loop-bytes.invariant.0.1`, `known.write-written.ensures.io.1`, `known.requires.io.0.0.0`, `known.requires.io.0.0.1`, `known.loop-bytes.invariant.0.0.0`, `known.loop-bytes.invariant.0.0.1`,
+        `known.write-written.ensures.io.0.is_next`, `known.write-written.ensures.io.0.name`, `known.write-written.ensures.io.0.arguments`, and 2 more. `cc` uses each equation as it stands. It looks for what a listed entry leaves open, and for no other instance of a lemma (`rw` and `simp` do). After an equation has been used it computes again only where a part has been joined to a constructor's
+        application, a numeral, a record value or, if it is applied, a λ. Where two applications of constructors have been joined it takes the constructor for injective, or the two for apart
+
+found 1 error
+INFO: Found 1 target...
+Target //tests/programs/cat:cat failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.663s, Critical Path: 2.26s
+INFO: 4 processes: 3 action cache hit, 2 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully

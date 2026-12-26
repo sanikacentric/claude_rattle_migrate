@@ -1,0 +1,1 @@
+16:50:06 syntax_done=509/509 mir=806 antt_procs=0 build=3.5G free=  12G

@@ -1,0 +1,5 @@
+16:54:58 syntax_done=509/509 mir=859 antt_procs=0 build=3.6G free=  12G
+antt_left=0
+peak 10228 MiB
+1.4G	/home/codespace/.rustup 34M	/home/codespace/.cargo 4.5G	/workspaces/rattle 
+/dev/loop4       32G   18G   12G  61% /workspaces
